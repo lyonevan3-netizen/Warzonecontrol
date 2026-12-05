@@ -1,0 +1,7 @@
+WarzoneControl 1.0.0 source package
+Target: Paper API 26.3 (Java 25)
+WorldGuard dependency: 7.0.21 (provided)
+Build system: Maven
+Build command: mvn -U clean package
+
+Source package only. It has not been compiled or tested against the user's exact server fork in this environment.

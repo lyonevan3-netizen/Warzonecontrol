@@ -1,0 +1,10 @@
+name: WarzoneControl
+version: 1.0.0
+main: dev.rbst.warzone.WarzoneControlPlugin
+api-version: '26.3'
+author: RBST
+website: https://github.com/
+description: Performance-focused WorldGuard warzone mechanics.
+load: POSTWORLD
+depend:
+  - WorldGuard

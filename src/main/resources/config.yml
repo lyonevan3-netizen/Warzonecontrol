@@ -1,0 +1,27 @@
+# WorldGuard region IDs. Region matching is case-insensitive.
+regions:
+  sword: sword
+  spawn: spawn
+  wzzz: wzzz
+
+# Temporary block lifetimes, in seconds.
+# Every placed block in the sword region is temporary.
+durations:
+  cobweb: 30
+  water: 20
+  other-blocks: 60
+
+# Performance settings.
+performance:
+  # Expiration queue is checked every N server ticks. 5 ticks = 0.25 seconds.
+  expiry-check-period-ticks: 5
+  # Upper bound on expiry work in one scheduler run to avoid large tick spikes.
+  max-expirations-per-run: 512
+  # One lightweight sweep catches forbidden items injected by commands/plugins.
+  # 20 ticks = once per second. Set to 0 to disable the sweep (not recommended).
+  forbidden-inventory-scan-period-ticks: 20
+
+restrictions:
+  disable-maces-and-spears: true
+  disable-wind-charges: true
+  disable-lava-in-sword-and-wzzz: true
