@@ -1,6 +1,6 @@
-WarzoneControl 1.0.3 source update
-Changes:
-- Water flow is explicitly allowed within/across sword unless either endpoint is inside spawn or wzzz.
-- Water-flow handling now receives already-cancelled events and clears cancellations for permitted sword flow.
-- Preserves the 1.0.2 OP bypass, expiry behaviour, and all other existing logic.
-Build status: source updated; compilation and live-server testing not available in this environment.
+WarzoneControl 1.0.4 source update
+- Water-flow listener runs at MONITOR and receives already-cancelled events.
+- Cancels only when the destination is inside spawn or wzzz.
+- Clears earlier cancellations for water movement touching sword, unless destination is protected.
+- Preserves existing OP bypass, expiry logic, and other plugin behaviour.
+Build status: source updated; live-server testing has not been performed.

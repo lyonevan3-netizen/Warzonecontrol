@@ -111,7 +111,7 @@ public final class BlockListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = false)
     public void onWaterFlow(BlockFromToEvent event) {
         if (event.getBlock().getType() != Material.WATER) {
             return;
@@ -120,23 +120,20 @@ public final class BlockListener implements Listener {
         Block from = event.getBlock();
         Block to = event.getToBlock();
 
-        // spawn and wzzz are the only regions where water movement is blocked.
-        // Check both ends so water cannot flow within, into, or out of either
-        // protected region.
-        boolean fromProtected = regions.isSpawn(from.getLocation())
-                || regions.isWzzz(from.getLocation());
-        boolean toProtected = regions.isSpawn(to.getLocation())
+        // Only prevent water from entering or moving within spawn/wzzz.
+        // Water is allowed to leave those regions.
+        boolean destinationProtected = regions.isSpawn(to.getLocation())
                 || regions.isWzzz(to.getLocation());
 
-        if (fromProtected || toProtected) {
+        if (destinationProtected) {
             event.setCancelled(true);
             return;
         }
 
-        // WorldGuard or another listener may have cancelled this event before
-        // us. Explicitly allow water movement whenever either end is in sword.
-        // ignoreCancelled=false is essential; otherwise this handler never gets
-        // a chance to clear an earlier cancellation.
+        // WorldGuard may cancel flow due to region flags or liquid-boundary
+        // protection. At MONITOR (after its normal protection checks), restore
+        // flow whenever the destination is not spawn/wzzz and the movement
+        // touches sword. This plugin intentionally overrides that cancellation.
         if (regions.isSword(from.getLocation()) || regions.isSword(to.getLocation())) {
             event.setCancelled(false);
         }

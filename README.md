@@ -110,3 +110,8 @@ The included workflow builds the project on pushes and pull requests using Temur
 ## Water-flow correction in 1.0.3
 
 Water-flow events are handled even when another listener has already cancelled them. Flow is explicitly allowed when either endpoint is in `sword`, unless either endpoint is inside `spawn` or `wzzz`; those protected regions block water movement within, into, and out of them.
+
+
+## Water-flow correction in 1.0.4
+
+The water-flow listener now runs at `MONITOR` with `ignoreCancelled = false`, so it sees cancellations made by WorldGuard earlier. It cancels only when the destination block is inside `spawn` or `wzzz`; water may flow out of those regions. When movement touches `sword` and the destination is not protected, it clears earlier cancellation so water can flow through sword.
