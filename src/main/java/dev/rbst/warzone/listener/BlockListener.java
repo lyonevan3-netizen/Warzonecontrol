@@ -136,6 +136,14 @@ public final class BlockListener implements Listener {
                 || regions.isSwordOrWzzz(to.getLocation())) {
             event.setCancelled(false);
         }
+
+        // Every flowing block inherits the source's original deadline, so
+        // the entire stream disappears together rather than outliving its source.
+        if (expiry.isTrackedWater(from)) {
+            if (!expiry.propagateWaterExpiry(from, to)) {
+                event.setCancelled(true);
+            }
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)

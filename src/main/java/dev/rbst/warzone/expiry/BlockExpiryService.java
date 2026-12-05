@@ -74,6 +74,47 @@ public final class BlockExpiryService {
                 && entry.dueNanos() > System.nanoTime();
     }
 
+    /**
+     * Whether this block is water whose lifetime is currently managed by this service.
+     */
+    public boolean isTrackedWater(Block block) {
+        if (block == null) {
+            return false;
+        }
+        Entry entry = active.get(BlockKey.of(block));
+        return entry != null && entry.expectedType() == Material.WATER;
+    }
+
+    /**
+     * Give a newly-flowed water block the source block's original expiry deadline.
+     * The flow therefore cannot extend the lifetime of the water source.
+     * Returns false when the source has already reached its expiry deadline.
+     */
+    public boolean propagateWaterExpiry(Block source, Block destination) {
+        if (source == null || destination == null) {
+            return false;
+        }
+
+        Entry sourceEntry = active.get(BlockKey.of(source));
+        if (sourceEntry == null || sourceEntry.expectedType() != Material.WATER) {
+            return false;
+        }
+
+        long due = sourceEntry.dueNanos();
+        if (due <= System.nanoTime()) {
+            return false;
+        }
+
+        // BlockFromToEvent fires before the destination is changed to water,
+        // so register the expected future state even when the block is still air.
+        BlockKey destinationKey = BlockKey.of(destination);
+        Entry destinationEntry = new Entry(destinationKey, Material.WATER, due);
+        active.put(destinationKey, destinationEntry);
+        queue.offer(destinationEntry);
+        compactIfNeeded();
+        return true;
+    }
+
     public void forget(Block block) {
         if (block != null) {
             active.remove(BlockKey.of(block));
