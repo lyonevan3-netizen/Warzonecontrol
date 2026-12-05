@@ -60,6 +60,20 @@ public final class BlockExpiryService {
         compactIfNeeded();
     }
 
+    /**
+     * True only for a tracked player placement whose exact expiry deadline
+     * has not passed. Does not wait for the periodic expiry sweep.
+     */
+    public boolean canPlayerBreak(Block block) {
+        if (block == null) {
+            return false;
+        }
+        Entry entry = active.get(BlockKey.of(block));
+        return entry != null
+                && entry.expectedType() == block.getType()
+                && entry.dueNanos() > System.nanoTime();
+    }
+
     public void forget(Block block) {
         if (block != null) {
             active.remove(BlockKey.of(block));

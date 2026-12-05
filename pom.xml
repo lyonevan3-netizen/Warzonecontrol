@@ -6,7 +6,7 @@
 
     <groupId>dev.rbst</groupId>
     <artifactId>WarzoneControl</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <name>WarzoneControl</name>
     <description>Performance-focused WorldGuard warzone mechanics for Paper 26.3.</description>
 

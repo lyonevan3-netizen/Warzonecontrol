@@ -115,9 +115,21 @@ public final class BlockListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent event) {
-        expiry.forget(event.getBlock());
+        // In sword, only tracked player placements may be broken, and only
+        // before their expiry deadline. Natural and expired blocks are protected.
+        if (regions.isSword(event.getBlock().getLocation())
+                && !expiry.canPlayerBreak(event.getBlock())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onSuccessfulBlockBreak(BlockBreakEvent event) {
+        if (regions.isSword(event.getBlock().getLocation())) {
+            expiry.forget(event.getBlock());
+        }
     }
 
     private void registerPlacedBlock(Block block) {

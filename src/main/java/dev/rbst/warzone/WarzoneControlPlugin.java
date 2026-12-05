@@ -37,7 +37,7 @@ public final class WarzoneControlPlugin extends JavaPlugin {
         expiryService.start();
         forbiddenItemService.start();
 
-        getLogger().info("WarzoneControl 1.0.0 enabled. Regions: sword, spawn, wzzz.");
+        getLogger().info("WarzoneControl 1.0.1 enabled. Regions: sword, spawn, wzzz.");
     }
 
     @Override

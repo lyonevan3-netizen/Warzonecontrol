@@ -1,7 +1,6 @@
-WarzoneControl 1.0.0 source package
-Target: Paper API 26.3 (Java 25)
-WorldGuard dependency: 7.0.21 (provided)
-Build system: Maven
-Build command: mvn -U clean package
-
-Source package only. It has not been compiled or tested against the user's exact server fork in this environment.
+WarzoneControl 1.0.1 source update
+Changes:
+- Restrict block breaking in sword to tracked player-placed blocks before expiry.
+- Protect natural/pre-existing and expired blocks in sword.
+- Preserve normal water flow within sword; block only sword <-> spawn and sword <-> wzzz boundary flow.
+Build status: source updated; compilation and tests not yet verified.

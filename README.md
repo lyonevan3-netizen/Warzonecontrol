@@ -96,3 +96,12 @@ The included workflow builds the project on pushes and pull requests using Temur
 - The expiry service does not load chunks. If a due block is in an unloaded chunk, it is removed shortly after that chunk is next loaded.
 - The 20-second water timer applies to water source blocks placed by player buckets or dispensers in `sword`. Flowing water is constrained by the boundary listener and naturally updates when its source is removed; individual flowing cells are not given separate timers.
 - The code targets the Paper 26.3 API and WorldGuard 7.0.21. The source has not been compiled or tested against your exact server fork in this environment; use the included GitHub Actions build before installing it on the live server.
+
+
+## Version 1.0.1 changes
+
+- In `sword`, players can break only blocks tracked as player-placed in `sword`
+  whose expiry deadline has not passed.
+- Natural/pre-existing blocks and expired placed blocks cannot be broken in `sword`.
+- Water flows normally within `sword`; flow is cancelled only when crossing
+  between `sword` and `spawn`, or between `sword` and `wzzz`, in either direction.
