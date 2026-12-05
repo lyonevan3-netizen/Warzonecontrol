@@ -106,3 +106,7 @@ The included workflow builds the project on pushes and pull requests using Temur
 - Water flows normally within `sword`; flow is cancelled only when crossing
   between `sword` and `spawn`, or between `sword` and `wzzz`, in either direction.
 \n\n## Operator bypass\n\nPlayers with Bukkit operator status (`/op`) bypass WarzoneControl restrictions, including sword block-break protection, placement restrictions/expiry tracking, and player inventory item restrictions. Water can flow freely within sword; flow into `spawn` or `wzzz` is blocked. Expiring blocks are removed without applying physics updates.\n
+
+## Water-flow correction in 1.0.3
+
+Water-flow events are handled even when another listener has already cancelled them. Flow is explicitly allowed when either endpoint is in `sword`, unless either endpoint is inside `spawn` or `wzzz`; those protected regions block water movement within, into, and out of them.

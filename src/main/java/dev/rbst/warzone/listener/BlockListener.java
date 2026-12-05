@@ -111,17 +111,34 @@ public final class BlockListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
     public void onWaterFlow(BlockFromToEvent event) {
         if (event.getBlock().getType() != Material.WATER) {
             return;
         }
 
-        // Water may flow freely throughout sword. Only prevent it entering
-        // the protected spawn and wzzz regions.
-        if (regions.isSpawn(event.getToBlock().getLocation())
-                || regions.isWzzz(event.getToBlock().getLocation())) {
+        Block from = event.getBlock();
+        Block to = event.getToBlock();
+
+        // spawn and wzzz are the only regions where water movement is blocked.
+        // Check both ends so water cannot flow within, into, or out of either
+        // protected region.
+        boolean fromProtected = regions.isSpawn(from.getLocation())
+                || regions.isWzzz(from.getLocation());
+        boolean toProtected = regions.isSpawn(to.getLocation())
+                || regions.isWzzz(to.getLocation());
+
+        if (fromProtected || toProtected) {
             event.setCancelled(true);
+            return;
+        }
+
+        // WorldGuard or another listener may have cancelled this event before
+        // us. Explicitly allow water movement whenever either end is in sword.
+        // ignoreCancelled=false is essential; otherwise this handler never gets
+        // a chance to clear an earlier cancellation.
+        if (regions.isSword(from.getLocation()) || regions.isSword(to.getLocation())) {
+            event.setCancelled(false);
         }
     }
 

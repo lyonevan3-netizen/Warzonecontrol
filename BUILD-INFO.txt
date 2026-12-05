@@ -1,6 +1,6 @@
-WarzoneControl 1.0.1 source update
+WarzoneControl 1.0.3 source update
 Changes:
-- Restrict block breaking in sword to tracked player-placed blocks before expiry.
-- Protect natural/pre-existing and expired blocks in sword.
-- Preserve normal water flow within sword; block only sword <-> spawn and sword <-> wzzz boundary flow.
-Build status: source updated; compilation and tests not yet verified.
+- Water flow is explicitly allowed within/across sword unless either endpoint is inside spawn or wzzz.
+- Water-flow handling now receives already-cancelled events and clears cancellations for permitted sword flow.
+- Preserves the 1.0.2 OP bypass, expiry behaviour, and all other existing logic.
+Build status: source updated; compilation and live-server testing not available in this environment.
