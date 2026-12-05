@@ -37,10 +37,6 @@ public final class RegionService {
         return contains(location, wzzzId);
     }
 
-    public boolean isSwordOrWzzz(Location location) {
-        return contains(location, swordId) || contains(location, wzzzId);
-    }
-
     /**
      * Water may flow within sword and wzzz. Stop it only when it crosses
      * outward from sword into the surrounding wzzz area, or enters spawn.

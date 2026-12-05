@@ -117,6 +117,6 @@ Water-flow events are handled even when another listener has already cancelled t
 The water-flow listener now runs at `MONITOR` with `ignoreCancelled = false`, so it sees cancellations made by WorldGuard earlier. It cancels only when the destination block is inside `spawn` or `wzzz`; water may flow out of those regions. When movement touches `sword` and the destination is not protected, it clears earlier cancellation so water can flow through sword.
 
 
-### 1.0.5 water-flow boundary behaviour
+### 1.0.6 water-flow boundary behaviour
 
 Water is allowed to flow within both `sword` and `wzzz`. Because `sword` is nested inside `wzzz` and has the higher priority, locations inside `sword` are treated as `sword` rather than as the surrounding `wzzz` area. Flow is stopped only when it leaves `sword` into the surrounding `wzzz` area, or when it enters `spawn`. The boundary checks are directional: water can flow away from those regions.

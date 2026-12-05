@@ -1,2 +1,2 @@
-WarzoneControl 1.0.5 source
+WarzoneControl 1.0.6 source
 Water flows within sword and wzzz. Flow is blocked only when leaving sword into surrounding wzzz, or entering spawn. OP bypass and existing block expiry behaviour retained.
