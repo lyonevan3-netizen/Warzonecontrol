@@ -120,21 +120,20 @@ public final class BlockListener implements Listener {
         Block from = event.getBlock();
         Block to = event.getToBlock();
 
-        // Only prevent water from entering or moving within spawn/wzzz.
-        // Water is allowed to leave those regions.
-        boolean destinationProtected = regions.isSpawn(to.getLocation())
-                || regions.isWzzz(to.getLocation());
-
-        if (destinationProtected) {
+        // Sword is nested inside wzzz and has the higher priority. Therefore,
+        // a block inside sword must be treated as sword, not as wzzz.
+        // Allow flow throughout sword and wzzz; stop only at the outward
+        // sword -> surrounding-wzzz boundary and when entering spawn.
+        if (regions.isForbiddenWaterBoundary(from.getLocation(), to.getLocation())) {
             event.setCancelled(true);
             return;
         }
 
         // WorldGuard may cancel flow due to region flags or liquid-boundary
-        // protection. At MONITOR (after its normal protection checks), restore
-        // flow whenever the destination is not spawn/wzzz and the movement
-        // touches sword. This plugin intentionally overrides that cancellation.
-        if (regions.isSword(from.getLocation()) || regions.isSword(to.getLocation())) {
+        // protection. Restore it for movement within or out of sword/wzzz,
+        // except for the two explicit boundaries checked above.
+        if (regions.isSwordOrWzzz(from.getLocation())
+                || regions.isSwordOrWzzz(to.getLocation())) {
             event.setCancelled(false);
         }
     }

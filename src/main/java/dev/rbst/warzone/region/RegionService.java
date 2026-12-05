@@ -42,15 +42,25 @@ public final class RegionService {
     }
 
     /**
-     * Blocks water crossing either boundary in either direction:
-     * sword <-> spawn and sword <-> wzzz.
+     * Water may flow within sword and wzzz. Stop it only when it crosses
+     * outward from sword into the surrounding wzzz area, or enters spawn.
+     * Sword is deliberately treated as overriding its containing wzzz region.
      */
     public boolean isForbiddenWaterBoundary(Location from, Location to) {
         Membership fromMembership = membership(from);
         Membership toMembership = membership(to);
-        boolean fromProtected = fromMembership.spawn() || fromMembership.wzzz();
-        boolean toProtected = toMembership.spawn() || toMembership.wzzz();
-        return (fromMembership.sword() && toProtected) || (toMembership.sword() && fromProtected);
+
+        boolean leavesSwordIntoWzzz = fromMembership.sword()
+                && toMembership.wzzz()
+                && !toMembership.sword();
+        boolean entersSpawn = !fromMembership.spawn() && toMembership.spawn();
+
+        return leavesSwordIntoWzzz || entersSpawn;
+    }
+
+    public boolean isSwordOrWzzz(Location location) {
+        Membership membership = membership(location);
+        return membership.sword() || membership.wzzz();
     }
 
     private boolean contains(Location location, String regionId) {
