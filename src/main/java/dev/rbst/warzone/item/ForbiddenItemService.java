@@ -58,6 +58,9 @@ public final class ForbiddenItemService {
     }
 
     public void cleanPlayer(Player player) {
+        if (player == null || player.isOp()) {
+            return;
+        }
         if (plugin.restrictionEnabled("restrictions.disable-maces-and-spears", true)) {
             cleanInventory(player.getInventory());
             cleanInventory(player.getEnderChest());

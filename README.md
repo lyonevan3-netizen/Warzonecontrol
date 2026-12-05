@@ -105,3 +105,4 @@ The included workflow builds the project on pushes and pull requests using Temur
 - Natural/pre-existing blocks and expired placed blocks cannot be broken in `sword`.
 - Water flows normally within `sword`; flow is cancelled only when crossing
   between `sword` and `spawn`, or between `sword` and `wzzz`, in either direction.
+\n\n## Operator bypass\n\nPlayers with Bukkit operator status (`/op`) bypass WarzoneControl restrictions, including sword block-break protection, placement restrictions/expiry tracking, and player inventory item restrictions. Water can flow freely within sword; flow into `spawn` or `wzzz` is blocked. Expiring blocks are removed without applying physics updates.\n

@@ -35,6 +35,7 @@ public final class ForbiddenItemListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onInventoryClick(InventoryClickEvent event) {
+        if (event.getWhoClicked() instanceof Player player && player.isOp()) return;
         boolean blockedCurrent = items.isForbiddenWeapon(event.getCurrentItem());
         boolean blockedCursor = items.isForbiddenWeapon(event.getCursor());
         if (blockedCurrent || blockedCursor) {
@@ -50,6 +51,7 @@ public final class ForbiddenItemListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onInventoryDrag(InventoryDragEvent event) {
+        if (event.getWhoClicked() instanceof Player player && player.isOp()) return;
         if (items.isForbiddenWeapon(event.getOldCursor())) {
             event.setCancelled(true);
             event.getWhoClicked().setItemOnCursor(null);
@@ -58,6 +60,7 @@ public final class ForbiddenItemListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onInventoryOpen(InventoryOpenEvent event) {
+        if (event.getPlayer() instanceof Player player && player.isOp()) return;
         items.cleanInventory(event.getInventory());
         if (event.getPlayer() instanceof Player player) {
             items.cleanPlayer(player);
@@ -81,6 +84,7 @@ public final class ForbiddenItemListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPrepareCraft(PrepareItemCraftEvent event) {
+        if (event.getView().getPlayer() instanceof Player player && player.isOp()) return;
         if (items.isForbiddenWeapon(event.getInventory().getResult())) {
             event.getInventory().setResult(new ItemStack(Material.AIR));
         }
@@ -88,6 +92,7 @@ public final class ForbiddenItemListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onCraft(CraftItemEvent event) {
+        if (event.getWhoClicked() instanceof Player player && player.isOp()) return;
         if (items.isForbiddenWeapon(event.getRecipe().getResult())) {
             event.setCancelled(true);
         }
@@ -95,6 +100,7 @@ public final class ForbiddenItemListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPickup(EntityPickupItemEvent event) {
+        if (event.getEntity() instanceof Player player && player.isOp()) return;
         if (items.isForbiddenWeapon(event.getItem().getItemStack())) {
             event.setCancelled(true);
             event.getItem().remove();
@@ -110,6 +116,7 @@ public final class ForbiddenItemListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPlayerDrop(PlayerDropItemEvent event) {
+        if (event.getPlayer().isOp()) return;
         if (items.isForbiddenWeapon(event.getItemDrop().getItemStack())) {
             event.setCancelled(true);
             items.cleanPlayer(event.getPlayer());
@@ -118,6 +125,7 @@ public final class ForbiddenItemListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPlayerInteract(PlayerInteractEvent event) {
+        if (event.getPlayer().isOp()) return;
         ItemStack held = event.getItem();
         if (items.isForbiddenWeapon(held)) {
             event.setCancelled(true);
@@ -131,6 +139,7 @@ public final class ForbiddenItemListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onProjectileLaunch(ProjectileLaunchEvent event) {
+        if (event.getEntity().getShooter() instanceof Player player && player.isOp()) return;
         if (plugin.restrictionEnabled("restrictions.disable-wind-charges", true)
                 && event.getEntity().getType().name().contains("WIND_CHARGE")) {
             event.setCancelled(true);
@@ -139,16 +148,19 @@ public final class ForbiddenItemListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onJoin(PlayerJoinEvent event) {
+        if (event.getPlayer().isOp()) return;
         items.cleanPlayer(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onHeldSlotChange(PlayerItemHeldEvent event) {
+        if (event.getPlayer().isOp()) return;
         items.cleanPlayer(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onSwapHands(PlayerSwapHandItemsEvent event) {
+        if (event.getPlayer().isOp()) return;
         if (items.isForbiddenWeapon(event.getMainHandItem()) || items.isForbiddenWeapon(event.getOffHandItem())) {
             event.setCancelled(true);
             items.cleanPlayer(event.getPlayer());

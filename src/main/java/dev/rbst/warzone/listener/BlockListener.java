@@ -30,6 +30,10 @@ public final class BlockListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onBlockPlace(BlockPlaceEvent event) {
+        if (event.getPlayer().isOp()) {
+            return;
+        }
+
         Block placed = event.getBlockPlaced();
 
         if (isLava(placed.getType()) && lavaRestricted() && regions.isSwordOrWzzz(placed.getLocation())) {
@@ -54,6 +58,10 @@ public final class BlockListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onBucketEmpty(PlayerBucketEmptyEvent event) {
+        if (event.getPlayer().isOp()) {
+            return;
+        }
+
         // Paper exposes the actual affected/placement block separately from the clicked block.
         // This is important when water is emptied directly into a cobweb's block space.
         Material bucket = event.getBucket();
@@ -109,8 +117,10 @@ public final class BlockListener implements Listener {
             return;
         }
 
-        if (regions.isForbiddenWaterBoundary(
-                event.getBlock().getLocation(), event.getToBlock().getLocation())) {
+        // Water may flow freely throughout sword. Only prevent it entering
+        // the protected spawn and wzzz regions.
+        if (regions.isSpawn(event.getToBlock().getLocation())
+                || regions.isWzzz(event.getToBlock().getLocation())) {
             event.setCancelled(true);
         }
     }
@@ -119,6 +129,10 @@ public final class BlockListener implements Listener {
     public void onBlockBreak(BlockBreakEvent event) {
         // In sword, only tracked player placements may be broken, and only
         // before their expiry deadline. Natural and expired blocks are protected.
+        if (event.getPlayer().isOp()) {
+            return;
+        }
+
         if (regions.isSword(event.getBlock().getLocation())
                 && !expiry.canPlayerBreak(event.getBlock())) {
             event.setCancelled(true);
@@ -127,6 +141,9 @@ public final class BlockListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onSuccessfulBlockBreak(BlockBreakEvent event) {
+        if (event.getPlayer().isOp()) {
+            return;
+        }
         if (regions.isSword(event.getBlock().getLocation())) {
             expiry.forget(event.getBlock());
         }

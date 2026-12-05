@@ -109,7 +109,7 @@ public final class BlockExpiryService {
 
             Block block = world.getBlockAt(entry.key().x(), entry.key().y(), entry.key().z());
             if (block.getType() == entry.expectedType()) {
-                block.setType(Material.AIR, true);
+                block.setType(Material.AIR, false);
             }
             active.remove(entry.key(), entry);
         }
